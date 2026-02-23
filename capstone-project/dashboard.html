@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | SmartBook</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="top-nav">
+        <div class="logo">SmartBook</div>
+
+        <div class="user-area">
+            <span class="user-name" id="navUserName"></span>
+
+            <button class="logout-btn" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+        </div>
+    </header>
+
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <ul>
+                <li class="active" onclick="showSection('dashboardSection', this)">
+                    <i class="fa-solid fa-chart-line"></i> Dashboard
+                </li>
+                <li onclick="showSection('appointmentsSection', this)">
+                    <i class="fa-solid fa-calendar"></i> Appointments
+                </li>
+                <li onclick="showSection('profileSection', this)">
+                    <i class="fa-solid fa-user"></i> Profile
+                </li>
+                <li onclick="showSection('settingsSection', this)">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- Dashboard -->
+            <div id="dashboardSection" class="section-content active-section">
+
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <h4>Total Appointments</h4>
+                        <p id="totalAppointments">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Upcoming</h4>
+                        <p>--</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Completed</h4>
+                        <p>--</p>
+                    </div>
+                </div>
+
+                <div class="booking-card">
+                    <h2>Book Appointment</h2>
+                    <form id="appointmentForm" class="dashboard-form">
+                        <input type="text" id="service" placeholder="Service Type" required>
+                        <input type="date" id="date" required>
+                        <button type="submit" class="primary-btn">Book</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Appointments -->
+            <div id="appointmentsSection" class="section-content">
+                <div class="table-card">
+                    <h2>Your Appointments</h2>
+                    <div id="appointmentsList"></div>
+                </div>
+            </div>
+
+            <!-- Profile -->
+            <div id="profileSection" class="section-content">
+
+                <div class="profile-card">
+
+                    <div class="profile-header">
+                        <div class="avatar">
+                            <span id="profileInitial"></span>
+                        </div>
+
+                        <div class="profile-info">
+                            <h2 id="profileName"></h2>
+                            <p id="profileEmail"></p>
+                        </div>
+
+                        <button class="edit-btn" onclick="openEditModal()">Edit Profile</button>
+                    </div>
+
+                    <div class="profile-divider"></div>
+
+                    <div class="profile-details">
+                        <div>
+                            <h4>Account Type</h4>
+                            <p>Standard User</p>
+                        </div>
+
+                        <div>
+                            <h4>Member Since</h4>
+                            <p>January 2026</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- EDIT PROFILE MODAL -->
+                <div id="editModal" class="modal">
+                    <div class="modal-content">
+                        <h2>Edit Profile</h2>
+
+                        <input type="text" id="editName" placeholder="Full Name">
+                        <input type="email" id="editEmail" placeholder="Email">
+
+                        <div class="modal-actions">
+                            <button onclick="saveProfile()" class="primary-btn">Save</button>
+                            <button onclick="closeEditModal()" class="cancel-btn">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Settings -->
+            <div id="settingsSection" class="section-content">
+                <div class="table-card">
+                    <h2>Settings</h2>
+                    <p>Settings options coming soon...</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
